@@ -36,7 +36,7 @@ Use `--dry-run` to preview. The script refuses to run twice if nothing is left t
 
 `sdd.yaml` ships TypeScript/Next.js defaults marked `TEMPLATE:`.
 
-- **Keeping the defaults?** Scaffold the app (`pnpm create next-app`), then add the scripts the docs reference (`lint`, `typecheck`, `test`, `coverage`, `build`, `test:e2e`, `test:a11y`, `verify`). CI jobs that need `package.json` turn on automatically once it exists.
+- **Keeping the defaults?** Scaffold the app (`pnpm create next-app`), then add the scripts the docs reference (`lint`, `typecheck`, `test`, `coverage`, `build`, `test:e2e`, `test:a11y`, `verify`). CI jobs that need `package.json` turn on automatically once it exists. Also **uncomment the `npm` entry in `.github/dependabot.yml`**; it ships disabled because Dependabot errors when there is no manifest.
 - **Using a different stack?** Update `sdd.yaml` (`stack`, `standards`, `devex.commands`), then adjust `ci.yml`, `.nvmrc`, `.github/dependabot.yml`, and the code samples in the docs. The governance files do not change.
 
 ## 4. Review the Constitution
@@ -56,7 +56,9 @@ Edit `standards.architecture.layers` in `sdd.yaml` and the matching sections of 
 ## 6. Configure GitHub (manual; not stored in git)
 
 - [ ] **Branch protection on `main`**: require PRs, code-owner review, and the status checks listed in `sdd.yaml` → `devex.ci.required-checks`. See [Deployment §4](./docs/DEPLOYMENT.md).
-- [ ] Enable **secret scanning and push protection**, Dependabot alerts, and code scanning.
+- [ ] Enable **secret scanning and push protection**, Dependabot alerts, and **code scanning**.
+  - Code scanning is free on public repositories. On private repositories it requires GitHub Code Security. Until it is enabled, the `codeql` check fails at the results upload (the analysis itself still runs).
+  - If you cannot enable it, do not just ignore the failure: write an ADR that removes `codeql` from `devex.ci.required-checks` and from the `CONSTITUTION-08` enforcement entry in `sdd.yaml`, and add an alternative static-analysis job.
 - [ ] Review `.github/CODEOWNERS` and add teams for governance files.
 - [ ] Labels sync on the first push to `main`; confirm `architecture-change` and `constitution-amendment` exist.
 - [ ] Add deploy secrets and variables ([Deployment §3](./docs/DEPLOYMENT.md)) and review `.github/workflows/deploy.yml`.
