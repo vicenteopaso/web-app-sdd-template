@@ -57,7 +57,7 @@ On `main`:
 - [ ] Require status checks listed in `sdd.yaml` (`devex.ci.required-checks`), with branches up to date
 - [ ] Restrict force pushes and deletions; do not allow bypass for admins
 - [ ] Require linear history or squash merging
-- [ ] Enable secret scanning and push protection; enable Dependabot alerts
+- [ ] Enable secret scanning and push protection, Dependabot alerts, and code scanning (the `codeql` check needs it; private repositories need GitHub Code Security)
 
 ## 5. Local build
 
